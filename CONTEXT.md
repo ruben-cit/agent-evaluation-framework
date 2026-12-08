@@ -10,21 +10,23 @@ The language of an open framework for evaluating tool-using agents on versioned 
 A stable identifier for the same entity across all its versions. For example, `dodgeball.annotate-throw` identifies the task that asks for the players, positions, and outcome of a marked throw. The task keeps that ID when its answer key changes. Retired IDs stay reserved.
 
 **Version**:
-A fixed snapshot of an entity at a particular point in its history. For tasks, the framework uses the full Git commit SHA as the version identifier. For example, `dodgeball.annotate-throw` at `8f3c2a1…` (an illustrative, abbreviated SHA) refers to the task as defined at that commit. If a later commit corrects its answer key, the task keeps its persistent ID and the new SHA identifies the updated version.
+A fixed snapshot of an entity at a particular point in its history. For tasks and prompt variants, the framework uses the full Git commit SHA as the version identifier. For example, `dodgeball.annotate-throw` at `8f3c2a1…` (an illustrative, abbreviated SHA) refers to the task as defined at that commit. If a later commit corrects its answer key, the task keeps its persistent ID and the new SHA identifies the updated version.
 
 ### Task
 
 **Task**:
-A versioned definition of the prompt variants, response schema, fixtures, and private answer key. The subject sees one prompt variant, the response schema, and the fixtures. It never sees the answer key.
+A versioned definition of a goal, response schema, task fixtures, and private answer key. The subject sees one of the task’s prompt variants, the response schema, and the fixtures. It never sees the answer key.
 _Avoid_: case
 
+**Goal**:
+The task field that states what the subject should bring about, independent of how any prompt variant words it.
+
 **Fixtures**:
-The fixed inputs and setup a task version requires before a trial begins. Changing a fixture creates a new task version. For the dodgeball task, the engine places the clip, roster, and court overlay at the paths named in its prompt variants.
+The fixed inputs and setup placed in the workspace before a trial begins. Each is either a task fixture or a prompt variant fixture.
 _Avoid_: live fixtures, fixture version
 
-**Prompt variant**:
-One named wording of what the task asks the subject to do. A task has one or more, and all of them share the task’s response schema, fixtures, and answer key. Changing a prompt variant creates a new task version.
-_Avoid_: prompt template, instructions
+**Task fixtures**:
+The fixtures the answer key depends on, plus any that every prompt variant should have. They belong to the task version, and changing one creates a new task version. For the dodgeball task, the clip, the roster, and the court overlay.
 
 **Response schema**:
 The task field that defines the JSON object the subject must return.
@@ -40,10 +42,17 @@ An approver’s recorded approval of one task version, after which a job can inc
 _Avoid_: promotion, publish the task
 
 **Approver**:
-The person who checks that a draft makes sense, that its prompt variants ask for the same thing, and that its answer key is correct, then publishes it.
+The person who checks that a draft makes sense and that its answer key is correct, then publishes it.
 _Avoid_: reviewer
 
 ### Prompt
+
+**Prompt variant**:
+One versioned wording of a task’s goal and any prompt variant fixtures that go with it, with its own persistent ID. It belongs to exactly one task, and a task has one or more. The same text under another task is a different prompt variant. Changing a prompt variant creates a new version of that variant and leaves the task version unchanged. A prompt variant version needs no publication.
+_Avoid_: prompt template, instructions
+
+**Prompt variant fixtures**:
+The fixtures one prompt variant adds to help the subject reach the goal without changing what a correct answer is. They belong to the prompt variant, and changing one creates a new version of that variant and leaves the task version unchanged.
 
 **Delivered prompt**:
 The exact message the evaluation engine sends to the subject at the start of a trial: the selected prompt variant followed by the response schema.
@@ -65,13 +74,13 @@ The agent being evaluated.
 _Avoid_: agent, tool-using agent, model
 
 **Subject configuration**:
-The provider, model, harness, extensions, and reasoning effort that identify a subject. Two subjects with different extensions are different subjects. Permissions are a condition of a job, not part of the subject configuration.
+The model, harness, extensions, and reasoning effort that identify a subject. Two subjects with different extensions are different subjects. Permissions are a condition of a job, not part of the subject configuration.
 _Avoid_: agent configuration
 
 ### Trials and jobs
 
 **Trial**:
-One execution of a subject on one task version using one of its prompt variants. Each trial starts fresh with the task’s fixtures. Repeated trials of a task in a job use the same task version, subject configuration, and tool permissions.
+One execution of a subject on one task version using one version of one of the task’s prompt variants. Each trial starts fresh with the fixtures of its task version and prompt variant. Repeated trials of a task in a job use the same task version, subject configuration, and tool permissions.
 _Avoid_: attempt, replication
 
 **Job**:
@@ -90,7 +99,7 @@ The directory inside the sandbox where the fixtures are placed and the subject w
 ### Trial records
 
 **Manifest**:
-The conditions a trial ran under, recorded before it starts: the task version, prompt variant, subject configuration, and permissions.
+The conditions a trial ran under, recorded before it starts: the task version, prompt variant version, subject configuration, and permissions.
 _Avoid_: metadata
 
 **Trial evidence**:
