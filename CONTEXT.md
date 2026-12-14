@@ -10,7 +10,7 @@ The language of an open framework for evaluating tool-using agents on versioned 
 A stable identifier for the same entity across all its versions. For example, `dodgeball.annotate-throw` identifies the task that asks for the players, positions, and outcome of a marked throw. The task keeps that ID when its answer key changes. Retired IDs stay reserved.
 
 **Version**:
-A fixed snapshot of an entity at a particular point in its history. For tasks, prompt variants, and answer keys, the framework uses the full Git commit SHA as the version identifier. For example, `dodgeball.annotate-throw` at `8f3c2a1…` (an illustrative, abbreviated SHA) refers to the task as defined at that commit. If a later commit corrects only its answer key, the new SHA identifies a new answer key version. The task version stays the same.
+A fixed snapshot of an entity at a particular point in its history. For tasks, prompt variants, and answer keys, the framework uses a SHA-256 digest of the entity’s content as the version identifier, so an entity has a version as soon as it is saved. For example, `dodgeball.annotate-throw` at `8f3c2a1…` (an illustrative, abbreviated digest) refers to the task with that content. If a later change corrects only its answer key, the new digest identifies a new answer key version. The task version stays the same.
 
 ### Task
 
