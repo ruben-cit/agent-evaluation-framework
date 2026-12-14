@@ -10,12 +10,12 @@ The language of an open framework for evaluating tool-using agents on versioned 
 A stable identifier for the same entity across all its versions. For example, `dodgeball.annotate-throw` identifies the task that asks for the players, positions, and outcome of a marked throw. The task keeps that ID when its answer key changes. Retired IDs stay reserved.
 
 **Version**:
-A fixed snapshot of an entity at a particular point in its history. For tasks and prompt variants, the framework uses the full Git commit SHA as the version identifier. For example, `dodgeball.annotate-throw` at `8f3c2a1…` (an illustrative, abbreviated SHA) refers to the task as defined at that commit. If a later commit corrects its answer key, the task keeps its persistent ID and the new SHA identifies the updated version.
+A fixed snapshot of an entity at a particular point in its history. For tasks, prompt variants, and answer keys, the framework uses the full Git commit SHA as the version identifier. For example, `dodgeball.annotate-throw` at `8f3c2a1…` (an illustrative, abbreviated SHA) refers to the task as defined at that commit. If a later commit corrects only its answer key, the new SHA identifies a new answer key version. The task version stays the same.
 
 ### Task
 
 **Task**:
-A versioned definition of a goal, response schema, task fixtures, and private answer key. The subject sees one of the task’s prompt variants, the response schema, and the fixtures. It never sees the answer key.
+A versioned definition of a goal, response schema, and task fixtures. The subject sees one of the task’s prompt variants, the response schema, and the fixtures.
 _Avoid_: case
 
 **Goal**:
@@ -26,23 +26,20 @@ The fixed inputs and setup placed in the workspace before a trial begins. Each i
 _Avoid_: live fixtures, fixture version
 
 **Task fixtures**:
-The fixtures the answer key depends on, plus any that every prompt variant should have. They belong to the task version, and changing one creates a new task version. For the dodgeball task, the clip, the roster, and the court overlay.
+The fixtures a correct answer depends on, plus any that every prompt variant should have. They belong to the task version, and changing one creates a new task version. For the dodgeball task, the clip, the roster, and the court overlay.
 
 **Response schema**:
 The task field that defines the JSON object the subject must return.
 
-**Answer key**:
-The task field that holds the checks the answer grader applies to a submission. The subject never sees it.
-
 **Draft**:
-A task version that no approver has published. A job cannot include it.
+A task version or answer key version that no approver has published.
 
 **Publication**:
-An approver’s recorded approval of one task version, after which a job can include that version.
+An approver’s recorded approval of one task version or one answer key version.
 _Avoid_: promotion, publish the task
 
 **Approver**:
-The person who checks that a draft makes sense and that its answer key is correct, then publishes it.
+The person who checks that a draft task makes sense or that a draft answer key is correct, then publishes it.
 _Avoid_: reviewer
 
 ### Prompt
@@ -57,6 +54,14 @@ The fixtures one prompt variant adds to help the subject reach the goal without 
 **Delivered prompt**:
 The exact message the evaluation engine sends to the subject at the start of a trial: the selected prompt variant followed by the response schema.
 _Avoid_: rendered prompt, prompt sent
+
+### Answer key
+
+**Answer key**:
+An independently versioned set of checks for one task. A task has at most one answer key. The answer grader applies these checks to a submission. Changing the answer key leaves the task version unchanged. Changing the task does not necessarily require changing the answer key. The subject never sees the answer key.
+
+**Check**:
+One rule in an answer key: the submitted value it covers, its private expected value, an error measure, and a tolerance. It passes when the error is at most the tolerance.
 
 ### Subject
 
@@ -103,8 +108,11 @@ The conditions a trial ran under, recorded before it starts: the task version, p
 _Avoid_: metadata
 
 **Trial evidence**:
-What is kept from one trial after its workspace is destroyed: the session transcript, the final response, and any files the subject produced. The answer grader reads only this.
+What is kept from one trial after its workspace is destroyed: the session transcript, the final response, and the artifacts. The answer grader reads only this.
 _Avoid_: archived evidence, captured evidence, evaluation evidence
+
+**Artifact**:
+Any file the subject creates or modifies during a trial, including intermediate and temporary files.
 
 **Session transcript**:
 The harness’s own record of the messages, tool calls, and tool results in a trial.
@@ -126,12 +134,12 @@ _Avoid_: submitted JSON, final JSON object
 
 ### Grading
 
-**Check**:
-One rule in an answer key: the submitted value it covers, its private expected value, an error measure, and a tolerance. It passes when the error is at most the tolerance.
-
 **Grade**:
-The answer grader’s record for one trial: the verdict, each check’s error, tolerance, and result, and the grader version and settings.
+The result of grading one trial with one answer key version. It records the answer key version, the grader version and settings, the verdict, and each check’s error, tolerance, and result. A trial can have multiple grades.
 _Avoid_: score, answer grade
+
+**Regrade**:
+To grade an existing trial again using its retained trial evidence. Regrading creates a new grade and preserves all previous grades. It does not execute the subject again.
 
 **Verdict**:
 The pass or fail result in a grade.
@@ -140,8 +148,8 @@ The pass or fail result in a grade.
 A trial that could not run properly for a reason outside the subject’s doing, such as a provider outage.
 
 **Ungraded**:
-Having no grade because the trial ended in an infrastructure failure. Ungraded trials are left out of the pass rate.
+Having no grade under the selected answer key version. A trial may be awaiting grading or may have ended in an infrastructure failure. Ungraded trials are left out of the pass rate.
 _Avoid_: unscored
 
 **Pass rate**:
-Passed trials divided by graded trials.
+Passed trials divided by graded trials under the selected answer key version. Each trial counts once.

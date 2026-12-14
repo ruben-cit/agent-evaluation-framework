@@ -1,43 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1120" viewBox="0 0 800 1120" role="img" aria-labelledby="arch-title arch-desc">
-<title id="arch-title">Architecture of an evaluation trial</title><desc id="arch-desc">Task authoring publishes draft task versions so jobs can include them. The evaluation engine selects a task and one of its prompt variants. Harness extensions expose tools to the model inside the sandbox. The answer grader grades the submission. Project SQLite stores queryable job, trial, evidence, and grading records, with large artifacts kept in linked files.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1276" viewBox="0 0 800 1276" role="img" aria-labelledby="arch-title arch-desc">
+<title id="arch-title">Architecture of an evaluation trial</title><desc id="arch-desc">Tasks, prompt variants, and answer keys are versioned independently. The evaluation engine selects a task and one of its prompt variants. Harness extensions expose tools to the model inside the sandbox. The private answer key goes directly to the answer grader. Trials can run without a key. Project SQLite stores queryable job, trial, evidence, and grading records, with large payloads kept in linked files.</desc>
 
 <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#477466"/></marker></defs>
 <style>.arch-title{font:600 20px sans-serif;fill:#193c36}.arch-detail{font:15px sans-serif;fill:#395a51}.arch-label{font:600 14px sans-serif;fill:#395a51}.arch-chip{font:600 13px sans-serif;text-anchor:middle}.arch-arrow{fill:none;stroke:#477466;stroke-width:1.8;marker-end:url(#tip)}</style>
-<rect width="800" height="1080" fill="#f5f8f5"/>
-<rect x="376" y="12" width="388" height="67" rx="10" fill="#ebf2ed" stroke="#87a394"/>
-<text x="392" y="40" class="arch-title">Task authoring</text>
-<text x="392" y="63" class="arch-detail">Draft tasks and check their answer keys.</text>
-<path class="arch-arrow" d="M448 79V124"/>
-<text x="460" y="108" class="arch-label">Publish task version</text>
+<rect width="800" height="1276" fill="#f5f8f5"/>
+<rect x="36" y="12" width="728" height="76" rx="10" fill="#ebf2ed" stroke="#87a394"/>
+<text x="52" y="42" class="arch-title">Authoring</text>
+<text x="52" y="67" class="arch-detail">Publish task versions and answer key versions independently.</text>
+<path class="arch-arrow" d="M154 88V124"/>
+<path class="arch-arrow" d="M646 88V124"/>
 <g transform="translate(0 70)">
-<rect x="36" y="56" width="484" height="136" rx="10" fill="#fff" stroke="#a3b8ae"/>
+<rect x="36" y="56" width="236" height="136" rx="10" fill="#fff" stroke="#a3b8ae"/>
 <text x="52" y="83" class="arch-title">Task</text>
-<rect x="52" y="96" width="98" height="23" rx="11" fill="#def0e6" stroke="none"/>
-<text class="arch-chip" x="101" y="112" fill="#275b48">Persistent ID</text>
-<rect x="156" y="96" width="64" height="23" rx="11" fill="#def0e6" stroke="none"/>
-<text class="arch-chip" x="188" y="112" fill="#275b48">Version</text>
-<rect x="52" y="126" width="56" height="23" rx="11" fill="#eee8f7" stroke="none"/>
-<text class="arch-chip" x="80" y="142" fill="#503d67">Goal</text>
-<rect x="114" y="126" width="132" height="23" rx="11" fill="#eee8f7" stroke="none"/>
-<text class="arch-chip" x="180" y="142" fill="#503d67">Response schema</text>
-<rect x="252" y="126" width="76" height="23" rx="11" fill="#eee8f7" stroke="none"/>
-<text class="arch-chip" x="290" y="142" fill="#503d67">Fixtures</text>
-<rect x="52" y="156" width="95" height="23" rx="11" fill="#eee8f7" stroke="none"/>
-<text class="arch-chip" x="99.5" y="172" fill="#503d67">Answer key</text>
-<rect x="536" y="56" width="228" height="136" rx="10" fill="#fff" stroke="#a3b8ae"/>
-<text x="552" y="83" class="arch-title">Prompt variant</text>
-<rect x="552" y="96" width="98" height="23" rx="11" fill="#def0e6" stroke="none"/>
-<text class="arch-chip" x="601" y="112" fill="#275b48">Persistent ID</text>
-<rect x="656" y="96" width="64" height="23" rx="11" fill="#def0e6" stroke="none"/>
-<text class="arch-chip" x="688" y="112" fill="#275b48">Version</text>
-<rect x="552" y="126" width="68" height="23" rx="11" fill="#eee8f7" stroke="none"/>
-<text class="arch-chip" x="586" y="142" fill="#503d67">Task ID</text>
-<rect x="626" y="126" width="76" height="23" rx="11" fill="#eee8f7" stroke="none"/>
-<text class="arch-chip" x="664" y="142" fill="#503d67">Wording</text>
-<rect x="552" y="156" width="76" height="23" rx="11" fill="#eee8f7" stroke="none"/>
-<text class="arch-chip" x="590" y="172" fill="#503d67">Fixtures</text>
-<path class="arch-arrow" d="M448 192V233"/>
-<path class="arch-arrow" d="M650 192V233"/>
+<rect x="52" y="96" width="122" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="113.0" y="112" fill="#275b48">Persistent ID</text>
+<rect x="180" y="96" width="74" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="217.0" y="112" fill="#275b48">Version</text>
+<rect x="52" y="126" width="50" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="77.0" y="142" fill="#503d67">Goal</text>
+<rect x="108" y="126" width="82" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="149.0" y="142" fill="#503d67">Fixtures</text>
+<rect x="52" y="156" width="138" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="121.0" y="172" fill="#503d67">Response schema</text>
+<rect x="282" y="56" width="236" height="136" rx="10" fill="#fff" stroke="#a3b8ae"/>
+<text x="298" y="83" class="arch-title">Prompt variant</text>
+<rect x="298" y="96" width="122" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="359.0" y="112" fill="#275b48">Persistent ID</text>
+<rect x="426" y="96" width="74" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="463.0" y="112" fill="#275b48">Version</text>
+<rect x="298" y="126" width="74" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="335.0" y="142" fill="#503d67">Task ID</text>
+<rect x="378" y="126" width="74" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="415.0" y="142" fill="#503d67">Wording</text>
+<rect x="298" y="156" width="82" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="339.0" y="172" fill="#503d67">Fixtures</text>
+<rect x="528" y="56" width="236" height="136" rx="10" fill="#fff" stroke="#a3b8ae"/>
+<text x="544" y="83" class="arch-title">Answer key</text>
+<rect x="544" y="96" width="74" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="581.0" y="112" fill="#275b48">Task ID</text>
+<rect x="624" y="96" width="74" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="661.0" y="112" fill="#275b48">Version</text>
+<rect x="544" y="126" width="66" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="577.0" y="142" fill="#503d67">Checks</text>
+<text x="544" y="173" class="arch-detail">Optional and private</text>
+<path class="arch-arrow" d="M154 192V233"/>
+<path class="arch-arrow" d="M400 192V233"/>
+<path class="arch-arrow" d="M764 124H786V938H766"/>
 <rect x="36" y="235" width="728" height="77" rx="10" fill="#fff" stroke="#a3b8ae"/>
 <text x="54" y="265" class="arch-title">Evaluation engine</text>
 <text x="54" y="292" class="arch-detail">Prepare fixtures, assemble the prompt, and launch the subject.</text>
@@ -58,25 +66,41 @@
 <rect x="123" y="489" width="94" height="23" rx="11" fill="#eee8f7"/>
 <text class="arch-chip" x="170" y="505" fill="#503d67">Extensions</text>
 <path class="arch-arrow" d="M206 350V387"/>
-<path class="arch-arrow" d="M223 545V618"/>
-<rect x="36" y="620" width="728" height="74" rx="10" fill="#fff" stroke="#a3b8ae"/>
-<text x="54" y="649" class="arch-title">Trial evidence</text>
-<text x="54" y="675" class="arch-detail">Session transcript, final response, and files</text>
-<path class="arch-arrow" d="M211 694V726"/>
+<path class="arch-arrow" d="M223 545V578"/>
+<g id="trial-outputs">
+<rect x="36" y="580" width="728" height="270" rx="10" fill="#e7f1ea" stroke="#87a394"/>
+<text x="52" y="607" class="arch-label">Trial outputs</text>
+<g id="trial-evidence">
+<rect x="52" y="619" width="696" height="163" rx="10" fill="#fff" stroke="#a3b8ae"/>
+<text x="68" y="647" class="arch-title">Trial evidence</text>
+<text x="68" y="672" class="arch-detail">Session transcript</text>
+<text x="68" y="694" class="arch-detail">Final response</text>
+<g id="trial-artifacts">
+<rect x="68" y="706" width="664" height="60" rx="10" fill="#f5f8f5" stroke="#a3b8ae"/>
+<text x="84" y="730" class="arch-label">Artifacts</text>
+<text x="84" y="752" class="arch-detail">Files created or modified by the subject</text>
+</g>
+</g>
+<text x="52" y="809" class="arch-detail">Usage</text>
+<text x="52" y="831" class="arch-detail">Execution status</text>
+</g>
+<path class="arch-arrow" d="M211 782V882"/>
+<path class="arch-arrow" d="M36 715H16V1062H34"/>
+<g transform="translate(0 156)">
 <rect x="36" y="728" width="728" height="108" rx="10" fill="#fff" stroke="#a3b8ae"/>
 <text x="52" y="757" class="arch-title">Answer grader</text>
-<text x="52" y="786" class="arch-detail">Check the submission against the</text>
-<text x="52" y="806" class="arch-detail">schema and answer key.</text>
+<text x="52" y="786" class="arch-detail">Grade or regrade the saved response using</text>
+<text x="52" y="806" class="arch-detail">the task schema and applicable answer key.</text>
 <path class="arch-arrow" d="M211 836V868H286V870"/>
 <rect x="36" y="870" width="500" height="72" rx="10" fill="#fff" stroke="#a3b8ae"/>
 <text x="54" y="899" class="arch-title">Project SQLite database</text>
-<text x="54" y="925" class="arch-detail">Jobs, trials, grades, and artifact references</text>
+<text x="54" y="925" class="arch-detail">Jobs, trials, grades, and file references</text>
 <rect x="554" y="870" width="210" height="72" rx="10" fill="#fff" stroke="#a3b8ae"/>
-<text x="570" y="899" class="arch-title">Large artifacts</text>
+<text x="570" y="899" class="arch-title">Large files</text>
 <text x="570" y="925" class="arch-detail">Files and tool results</text>
 <path class="arch-arrow" d="M536 906H552"/>
 <text x="469" y="893" class="arch-label">references</text>
 <path class="arch-arrow" d="M286 942V963"/>
 <rect x="36" y="965" width="728" height="65" rx="10" fill="#fff" stroke="#a3b8ae"/>
 <text x="54" y="993" class="arch-title">Dashboard</text>
-<text x="54" y="1018" class="arch-detail">Query jobs and trials, then open linked evidence.</text></g></svg>
+<text x="54" y="1018" class="arch-detail">Query jobs and trials, then open linked evidence.</text></g></g></svg>
