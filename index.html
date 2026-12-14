@@ -195,7 +195,7 @@
 <p>The engine saves trial evidence even when no answer key exists. For each completed trial, the grader uses the task version’s response schema and the latest published applicable answer key. If no such key exists, the trial awaits grading. Publishing an answer key version automatically grades or regrades all applicable trials from their saved evidence. Each new grade preserves the previous grades. Infrastructure failures remain ungraded.</p></section>
 <section id="session-and-resource-record"><h2>Session and resource record</h2>
 <p>Link records by trial ID using the <a href="#storage">project storage schema</a>. Preserve partial trial evidence on infrastructure failure.</p>
-<ul><li><strong>Manifest.</strong> Pin the task ID to a GitHub file permalink with a full commit SHA and pin the prompt variant the same way. Record effective permissions, the base image digest, software and context versions, extensions, exposed tools, and requested and resolved model and effort.</li>
+<ul><li><strong>Manifest.</strong> Pin the task ID to its version and pin the prompt variant the same way. Record effective permissions, the base image digest, software and context versions, extensions, exposed tools, and requested and resolved model and effort.</li>
 <li><strong>Session transcript.</strong> Preserve visible messages and tool calls and results in their original order, including turn and call IDs when available. Record any redactions. Exclude credentials and private reasoning.</li>
 <li><strong>Usage and cost.</strong> Preserve native input, output, and cache counters at their reported scope, including whether input totals include cached tokens. Leave missing values unknown. Record wall time and tool resources alongside token usage. Label costs as provider-reported or estimated and retain the pricing basis.</li>
 <li><strong>Results.</strong> Keep the final response, the submission when there is one, and all grades.</li></ul></section><section id="comparisons"><h2>Comparisons</h2>
@@ -244,7 +244,7 @@
 <h3>Versioning</h3>
 <dl class="glossary">
   <div><dt>Persistent ID</dt> <dd>A stable identifier for the same entity across all its versions. For example, <code>dodgeball.annotate-throw</code> identifies the task that asks for the players, positions, and outcome of a marked throw. The task keeps that ID when its answer key changes. Retired IDs stay reserved.</dd></div>
-  <div><dt>Version</dt> <dd>A fixed snapshot of an entity at a particular point in its history. For tasks, prompt variants, and answer keys, the framework uses the full Git commit SHA as the version identifier. For example, <code>dodgeball.annotate-throw</code> at <code>8f3c2a1…</code> (an illustrative, abbreviated SHA) refers to the task as defined at that commit. If a later commit corrects only its answer key, the new SHA identifies a new answer key version. The task version stays the same.</dd></div>
+  <div><dt>Version</dt> <dd>A fixed snapshot of an entity at a particular point in its history. For tasks, prompt variants, and answer keys, the framework uses a SHA-256 digest of the entity’s content as the version identifier, so an entity has a version as soon as it is saved. For example, <code>dodgeball.annotate-throw</code> at <code>8f3c2a1…</code> (an illustrative, abbreviated digest) refers to the task with that content. If a later change corrects only its answer key, the new digest identifies a new answer key version. The task version stays the same.</dd></div>
 </dl>
 <h3>Task</h3>
 <dl class="glossary">
