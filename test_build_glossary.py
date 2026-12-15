@@ -23,14 +23,12 @@ class RenderTest(unittest.TestCase):
     def test_renders_groups_and_terms_without_avoid_lines(self):
         self.assertEqual(
             render(CONTEXT),
-            '<section id="glossary"><h2>Glossary</h2>\n'
-            "<h3>Case</h3>\n"
-            '<dl class="glossary">\n'
-            "  <div><dt>Case</dt> <dd>A versioned definition with a "
-            "<code>{{task}}</code> &amp; a <strong>key</strong>.</dd></div>\n"
-            "  <div><dt>Task</dt> <dd>The public field.</dd></div>\n"
-            "</dl>\n"
-            "</section>",
+            "## Glossary\n"
+            "\n"
+            "### Case\n"
+            "\n"
+            "- **Case**: A versioned definition with a `{{task}}` & a **key**.\n"
+            "- **Task**: The public field.",
         )
 
 

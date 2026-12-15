@@ -1,6 +1,5 @@
-"""Regenerate the Glossary section of index.html from CONTEXT.md."""
+"""Regenerate the Glossary section of README.md from CONTEXT.md."""
 
-import html
 import re
 from pathlib import Path
 
@@ -8,16 +7,9 @@ START = "<!-- glossary:start -->"
 END = "<!-- glossary:end -->"
 
 
-def inline(text):
-    text = html.escape(text, quote=False)
-    text = re.sub(r"`(.+?)`", r"<code>\1</code>", text)
-    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
-
-
 def render(context):
     language = context.split("## Language", 1)[1]
-    out = ['<section id="glossary"><h2>Glossary</h2>']
-    open_list = False
+    out = ["## Glossary"]
     lines = language.splitlines()
     i = 0
     while i < len(lines):
@@ -25,11 +17,7 @@ def render(context):
         group = re.fullmatch(r"### (.+)", line)
         term = re.fullmatch(r"\*\*(.+)\*\*:", line)
         if group:
-            if open_list:
-                out.append("</dl>")
-            out.append(f"<h3>{inline(group[1])}</h3>")
-            out.append('<dl class="glossary">')
-            open_list = True
+            out += ["", line, ""]
         elif term:
             body = []
             i += 1
@@ -37,15 +25,9 @@ def render(context):
                 if not lines[i].startswith("_Avoid_:"):
                     body.append(lines[i].strip())
                 i += 1
-            out.append(
-                f"  <div><dt>{inline(term[1])}</dt> "
-                f"<dd>{inline(' '.join(body))}</dd></div>"
-            )
+            out.append(f"- **{term[1]}**: {' '.join(body)}")
             continue
         i += 1
-    if open_list:
-        out.append("</dl>")
-    out.append("</section>")
     return "\n".join(out)
 
 
@@ -59,6 +41,6 @@ def splice(page, fragment):
 
 if __name__ == "__main__":
     root = Path(__file__).parent
-    page = root / "index.html"
+    page = root / "README.md"
     fragment = render((root / "CONTEXT.md").read_text())
     page.write_text(splice(page.read_text(), fragment))
