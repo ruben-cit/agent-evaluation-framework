@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+cd "$(git rev-parse --show-toplevel)"
+if git diff --quiet -- README.md; then unstaged=0; else unstaged=1; fi
+before=$(git hash-object README.md)
+PYTHONDONTWRITEBYTECODE=1 python3 build_glossary.py
+[ "$before" = "$(git hash-object README.md)" ] && exit 0
+if [ "$unstaged" = 1 ]; then
+  echo "Glossary rebuilt, but README.md has other unstaged changes. Stage or stash them, then commit again." >&2
+  exit 1
+fi
+git add README.md
