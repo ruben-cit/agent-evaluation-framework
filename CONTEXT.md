@@ -31,6 +31,10 @@ The fixtures a correct answer depends on, plus any that every prompt variant sho
 **Response schema**:
 The task field that defines the JSON object the subject must return.
 
+**Task notes**:
+Text about a task for the people who read it, such as why its fixtures are hard. The subject never sees the notes. They are not part of the task version, so changing them creates no new version and needs no publication.
+_Avoid_: annotation, comment
+
 **Draft**:
 A task version or answer key version that no approver has published.
 
@@ -62,6 +66,9 @@ An independently versioned set of checks for one task. A task has at most one an
 
 **Check**:
 One rule in an answer key: the submitted value it covers, its private expected value, an error measure, and a tolerance. It passes when the error is at most the tolerance.
+
+**Landmark**:
+A private fact about the fixtures that an answer key records and no check uses, such as a moment a subject is likely to mistake for an answer. Landmarks are shown to the approver and beside a trial under review. They change no grade.
 
 ### Subject
 

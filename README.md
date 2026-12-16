@@ -66,6 +66,7 @@ Domain-specific fixtures, tools, and graders plug into these contracts. A domain
 | **Goal** | What the subject should bring about, stated independently of any prompt variant. For example, the dodgeball task’s goal is to identify both players, locate them at release, and classify the outcome. |
 | **Task fixtures** | Inputs and setup a correct answer depends on or that every prompt variant should have, including their locations. |
 | **Response schema** | JSON Schema defining required keys, types, allowed values, and units where relevant. The response schema belongs to the task version. Changing it creates a new version under the same ID for the same task. |
+| **Notes** | Optional text for people, such as what makes the task hard or why it exists. Never shown to the subject and not part of the task version. |
 
 ### Prompt variant
 
@@ -73,7 +74,7 @@ A task has one or more prompt variants. Each has a stable ID, a pinned version, 
 
 ### Answer key
 
-A task can have one answer key or none. The key has a task ID, a pinned version, and private checks. The same answer key version can apply to multiple versions of that task.
+A task can have one answer key or none. The key has a task ID, a pinned version, and private checks. The same answer key version can apply to multiple versions of that task. A key can also record landmarks: private facts about the fixtures that no check uses.
 
 ### Task fixtures and prompt variant fixtures
 
@@ -211,6 +212,7 @@ The current framework leaves out the following. Each could be added later. The w
 - **Fixtures**: The fixed inputs and setup placed in the workspace before a trial begins. Each is either a task fixture or a prompt variant fixture.
 - **Task fixtures**: The fixtures a correct answer depends on, plus any that every prompt variant should have. They belong to the task version, and changing one creates a new task version. For the dodgeball task, the clip, the roster, and the court overlay.
 - **Response schema**: The task field that defines the JSON object the subject must return.
+- **Task notes**: Text about a task for the people who read it, such as why its fixtures are hard. The subject never sees the notes. They are not part of the task version, so changing them creates no new version and needs no publication.
 - **Draft**: A task version or answer key version that no approver has published.
 - **Publication**: An approver’s recorded approval of one task version or one answer key version.
 - **Approver**: The person who checks that a draft task makes sense or that a draft answer key is correct, then publishes it.
@@ -225,6 +227,7 @@ The current framework leaves out the following. Each could be added later. The w
 
 - **Answer key**: An independently versioned set of checks for one task. A task has at most one answer key. The answer grader applies these checks to a submission. Changing the answer key leaves the task version unchanged. Changing the task does not necessarily require changing the answer key. The subject never sees the answer key.
 - **Check**: One rule in an answer key: the submitted value it covers, its private expected value, an error measure, and a tolerance. It passes when the error is at most the tolerance.
+- **Landmark**: A private fact about the fixtures that an answer key records and no check uses, such as a moment a subject is likely to mistake for an answer. Landmarks are shown to the approver and beside a trial under review. They change no grade.
 
 ### Subject
 
