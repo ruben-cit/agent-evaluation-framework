@@ -15,14 +15,14 @@ A fixed snapshot of an entity at a particular point in its history. For tasks, p
 ### Task
 
 **Task family**:
-A versioned definition of a goal and a response schema, shared by every task that pursues that goal. The family also holds its prompt variants and check rules, which are versioned apart from it. Changing the goal or the response schema creates a new family version and leaves the task versions unchanged. For example, `annotate-throw` is the family of tasks that each ask for the players, positions, and outcome of one marked throw.
+A goal and a versioned response schema, shared by every task that pursues that goal. The family also holds its prompt variants and check rules, which are versioned apart from it. Changing the response schema creates a new family version and leaves the task versions unchanged. For example, `annotate-throw` is the family of tasks that each ask for the players, positions, and outcome of one marked throw.
 
 **Task**:
 A versioned definition of the task fixtures for one instance of a task family’s goal. It belongs to exactly one family. The subject sees one of the family’s prompt variants, the family’s response schema, and the fixtures. A different clip makes a different task. An adjusted copy of the same clip makes a new version of the same task.
 _Avoid_: case
 
 **Goal**:
-The task family field that states what the subject should bring about, independent of how any prompt variant words it.
+The task family field that states what the subject should bring about, independent of how any prompt variant words it. It is written for people. It is not part of the family version, so changing it creates no new version and needs no publication.
 
 **Fixtures**:
 The fixed inputs and setup placed in the workspace before a trial begins. Each is either a task fixture or a prompt variant fixture.
