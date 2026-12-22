@@ -26,7 +26,6 @@ You'll want to runs trials in parrallel to some degree. That degree will require
 
 | Component | Responsibility | Contract with the rest of the framework |
 | --- | --- | --- |
-| **Authoring** | Draft task families, tasks, prompt variants, and answer keys | Records each draft’s source and rationale in the task contract. Approvers publish task family versions, task versions, and answer key versions independently. |
 | **Evaluation engine** | Deliver the prompt, collect trial evidence, and request grading when an applicable published answer key is available | Owns the trial record. Records the manifest before each trial starts and keeps the answer key from the subject. |
 | **Harness adapter** | Launch the subject’s harness with its configured tools | The Pi adapter is the default and the only one a conforming implementation requires. It loads the selected extensions, records their versions, connects the model to its tools, records exposed tools and any changes to them visible in the session transcript, and archives the session transcript before workspace teardown. Adapters for other harnesses, such as Claude Code or Codex CLI, are optional. Each one declares its supported models, tools, isolation features, usage fields, and transcript contents, and meets the same archival contract. |
 | **Sandbox** | Provide a fresh workspace with the trial’s fixtures and enforce access to files, processes, and the network | Stage the fixtures and enforce the framework’s isolation boundary. |
