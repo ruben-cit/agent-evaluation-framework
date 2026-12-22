@@ -62,7 +62,7 @@ Domain-specific fixtures, tools, and graders plug into these contracts. A domain
 | Field | Meaning |
 | --- | --- |
 | **Identity** | Give the family a stable ID and pin its version. |
-| **Goal** | What the subject should bring about, stated independently of any prompt variant. For example, the `annotate-throw` family’s goal is to identify both players, locate them at release, and classify the outcome. |
+| **Goal** | What the subject should bring about, stated independently of any prompt variant. For example, the `annotate-throw` family’s goal is to identify both players, locate them at release, and classify the outcome. Written for people and not part of the family version. |
 | **Response schema** | JSON Schema defining required keys, types, allowed values, and units where relevant. The response schema belongs to the family version. Changing it creates a new version under the same ID for the same family. |
 | **Check rules** | For each submitted value the answer keys grade, an error measure and a tolerance. They are versioned with the answer keys, not with the family. |
 
@@ -211,9 +211,9 @@ The current framework leaves out the following. Each could be added later. The w
 
 ### Task
 
-- **Task family**: A versioned definition of a goal and a response schema, shared by every task that pursues that goal. The family also holds its prompt variants and check rules, which are versioned apart from it. Changing the goal or the response schema creates a new family version and leaves the task versions unchanged. For example, `annotate-throw` is the family of tasks that each ask for the players, positions, and outcome of one marked throw.
+- **Task family**: A goal and a versioned response schema, shared by every task that pursues that goal. The family also holds its prompt variants and check rules, which are versioned apart from it. Changing the response schema creates a new family version and leaves the task versions unchanged. For example, `annotate-throw` is the family of tasks that each ask for the players, positions, and outcome of one marked throw.
 - **Task**: A versioned definition of the task fixtures for one instance of a task family’s goal. It belongs to exactly one family. The subject sees one of the family’s prompt variants, the family’s response schema, and the fixtures. A different clip makes a different task. An adjusted copy of the same clip makes a new version of the same task.
-- **Goal**: The task family field that states what the subject should bring about, independent of how any prompt variant words it.
+- **Goal**: The task family field that states what the subject should bring about, independent of how any prompt variant words it. It is written for people. It is not part of the family version, so changing it creates no new version and needs no publication.
 - **Fixtures**: The fixed inputs and setup placed in the workspace before a trial begins. Each is either a task fixture or a prompt variant fixture.
 - **Task fixtures**: The fixtures a correct answer depends on, plus any that every prompt variant should have. They belong to the task version, and changing one creates a new task version. For the task `annotate-throw.clip-a`, the clip, the roster, and the court overlay.
 - **Response schema**: The task family field that defines the JSON object the subject must return.
