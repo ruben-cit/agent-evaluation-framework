@@ -7,49 +7,52 @@ The language of an open framework for evaluating tool-using agents on versioned 
 ### Versioning
 
 **Persistent ID**:
-A stable identifier for the same entity across all its versions. For example, `dodgeball.annotate-throw` identifies the task that asks for the players, positions, and outcome of a marked throw. The task keeps that ID when its answer key changes. Retired IDs stay reserved.
+A stable identifier for the same entity across all its versions. For example, `annotate-throw.clip-a` identifies the task that asks for the players, positions, and outcome of the marked throw in one clip. The task keeps that ID when its answer key changes. Retired IDs stay reserved.
 
 **Version**:
-A fixed snapshot of an entity at a particular point in its history. For tasks, prompt variants, and answer keys, the framework uses a SHA-256 digest of the entity’s content as the version identifier, so an entity has a version as soon as it is saved. For example, `dodgeball.annotate-throw` at `8f3c2a1…` (an illustrative, abbreviated digest) refers to the task with that content. If a later change corrects only its answer key, the new digest identifies a new answer key version. The task version stays the same.
+A fixed snapshot of an entity at a particular point in its history. For tasks, prompt variants, and answer keys, the framework uses a SHA-256 digest of the entity’s content as the version identifier, so an entity has a version as soon as it is saved. For example, `annotate-throw.clip-a` at `8f3c2a1…` (an illustrative, abbreviated digest) refers to the task with that content. If a later change corrects only its answer key, the new digest identifies a new answer key version. The task version stays the same.
 
 ### Task
 
+**Task family**:
+A versioned definition of a goal and a response schema, shared by every task that pursues that goal. The family also holds its prompt variants and check rules, which are versioned apart from it. Changing the goal or the response schema creates a new family version and leaves the task versions unchanged. For example, `annotate-throw` is the family of tasks that each ask for the players, positions, and outcome of one marked throw.
+
 **Task**:
-A versioned definition of a goal, response schema, and task fixtures. The subject sees one of the task’s prompt variants, the response schema, and the fixtures.
+A versioned definition of the task fixtures for one instance of a task family’s goal. It belongs to exactly one family. The subject sees one of the family’s prompt variants, the family’s response schema, and the fixtures. A different clip makes a different task. An adjusted copy of the same clip makes a new version of the same task.
 _Avoid_: case
 
 **Goal**:
-The task field that states what the subject should bring about, independent of how any prompt variant words it.
+The task family field that states what the subject should bring about, independent of how any prompt variant words it.
 
 **Fixtures**:
 The fixed inputs and setup placed in the workspace before a trial begins. Each is either a task fixture or a prompt variant fixture.
 _Avoid_: live fixtures, fixture version
 
 **Task fixtures**:
-The fixtures a correct answer depends on, plus any that every prompt variant should have. They belong to the task version, and changing one creates a new task version. For the dodgeball task, the clip, the roster, and the court overlay.
+The fixtures a correct answer depends on, plus any that every prompt variant should have. They belong to the task version, and changing one creates a new task version. For the task `annotate-throw.clip-a`, the clip, the roster, and the court overlay.
 
 **Response schema**:
-The task field that defines the JSON object the subject must return.
+The task family field that defines the JSON object the subject must return.
 
 **Task notes**:
 Text about a task for the people who read it, such as why its fixtures are hard. The subject never sees the notes. They are not part of the task version, so changing them creates no new version and needs no publication.
 _Avoid_: annotation, comment
 
 **Draft**:
-A task version or answer key version that no approver has published.
+A task family version, task version, or answer key version that no approver has published.
 
 **Publication**:
-An approver’s recorded approval of one task version or one answer key version.
+An approver’s recorded approval of one task family version, one task version, or one answer key version.
 _Avoid_: promotion, publish the task
 
 **Approver**:
-The person who checks that a draft task makes sense or that a draft answer key is correct, then publishes it.
+The person who checks that a draft task family or task makes sense or that a draft answer key is correct, then publishes it.
 _Avoid_: reviewer
 
 ### Prompt
 
 **Prompt variant**:
-One versioned wording of a task’s goal and any prompt variant fixtures that go with it, with its own persistent ID. It belongs to exactly one task, and a task has one or more. The same text under another task is a different prompt variant. Changing a prompt variant creates a new version of that variant and leaves the task version unchanged. A prompt variant version needs no publication.
+One versioned wording of a task family’s goal and any prompt variant fixtures that go with it, with its own persistent ID. It belongs to exactly one task family, and a family has one or more. Every task in the family can run under it. The same text under another family is a different prompt variant. Changing a prompt variant creates a new version of that variant and leaves the family version and the task versions unchanged. A prompt variant version needs no publication.
 _Avoid_: prompt template, instructions
 
 **Prompt variant fixtures**:
@@ -62,10 +65,13 @@ _Avoid_: rendered prompt, prompt sent
 ### Answer key
 
 **Answer key**:
-An independently versioned set of checks for one task. A task has at most one answer key. The answer grader applies these checks to a submission. Changing the answer key leaves the task version unchanged. Changing the task does not necessarily require changing the answer key. The subject never sees the answer key.
+An independently versioned set of checks for one task: the family’s check rules, the task’s private expected values, and any tolerance overrides for that task. A task has at most one answer key. The answer grader applies these checks to a submission. Changing a check rule creates a new version of every answer key in the family. Changing the answer key leaves the family version and the task version unchanged. Changing the task does not necessarily require changing the answer key. The subject never sees the answer key.
+
+**Check rule**:
+One grading rule a task family sets for all its tasks: the submitted value it covers, an error measure, and a tolerance. For example, the `annotate-throw` family requires each submitted position to lie within 1 metre of the expected one, measured as a distance.
 
 **Check**:
-One rule in an answer key: the submitted value it covers, its private expected value, an error measure, and a tolerance. It passes when the error is at most the tolerance.
+One check rule applied to one task: the submitted value it covers, its private expected value, an error measure, and a tolerance. The tolerance is the check rule’s unless the task’s answer key overrides it. It passes when the error is at most the tolerance.
 
 **Landmark**:
 A private fact about the fixtures that an answer key records and no check uses, such as a moment a subject is likely to mistake for an answer. Landmarks are shown to the approver and beside a trial under review. They change no grade.
@@ -92,7 +98,7 @@ _Avoid_: agent configuration
 ### Trials and jobs
 
 **Trial**:
-One execution of a subject on one task version using one version of one of the task’s prompt variants. Each trial starts fresh with the fixtures of its task version and prompt variant. Repeated trials of a task in a job use the same task version, subject configuration, and tool permissions.
+One execution of a subject on one task version, under one version of its task family, using one version of one of the family’s prompt variants. Each trial starts fresh with the fixtures of its task version and prompt variant. Repeated trials of a task in a job use the same task version, subject configuration, and tool permissions.
 _Avoid_: attempt, replication
 
 **Job**:
@@ -111,7 +117,7 @@ The directory inside the sandbox where the fixtures are placed and the subject w
 ### Trial records
 
 **Manifest**:
-The conditions a trial ran under, recorded before it starts: the task version, prompt variant version, subject configuration, and permissions.
+The conditions a trial ran under, recorded before it starts: the task family version, task version, prompt variant version, subject configuration, and permissions.
 _Avoid_: metadata
 
 **Trial evidence**:
