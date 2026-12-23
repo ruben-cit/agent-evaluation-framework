@@ -10,15 +10,15 @@ The language of an open framework for evaluating tool-using agents on versioned 
 A stable identifier for the same entity across all its versions. For example, `annotate-throw.clip-a` identifies the task that asks for the players, positions, and outcome of the marked throw in one clip. The task keeps that ID when its answer key changes. Retired IDs stay reserved.
 
 **Version**:
-A fixed snapshot of an entity at a particular point in its history. For tasks, prompt variants, and answer keys, the framework uses a SHA-256 digest of the entity’s content as the version identifier, so an entity has a version as soon as it is saved. For example, `annotate-throw.clip-a` at `8f3c2a1…` (an illustrative, abbreviated digest) refers to the task with that content. If a later change corrects only its answer key, the new digest identifies a new answer key version. The task version stays the same.
+A fixed snapshot of an entity at a particular point in its history. For tasks, prompt variants, strategies, tools, and answer keys, the framework uses a SHA-256 digest of the entity’s content as the version identifier, so an entity has a version as soon as it is saved. For example, `annotate-throw.clip-a` at `8f3c2a1…` (an illustrative, abbreviated digest) refers to the task with that content. If a later change corrects only its answer key, the new digest identifies a new answer key version. The task version stays the same.
 
 ### Task
 
 **Task family**:
-A goal and a versioned response schema, shared by every task that pursues that goal. The family also holds its prompt variants and check rules, which are versioned apart from it. Changing the response schema creates a new family version and leaves the task versions unchanged. For example, `annotate-throw` is the family of tasks that each ask for the players, positions, and outcome of one marked throw.
+A goal, a versioned response schema, and a versioned submission tool, shared by every task that pursues that goal. The family also holds its prompt variants, strategies, and check rules, which are versioned apart from it. Changing the response schema or the submission tool creates a new family version and leaves the task versions unchanged. For example, `annotate-throw` is the family of tasks that each ask for the players, positions, and outcome of one marked throw.
 
 **Task**:
-A versioned definition of the task fixtures for one instance of a task family’s goal. It belongs to exactly one family. The subject sees one of the family’s prompt variants, the family’s response schema, and the fixtures. A different clip makes a different task. An adjusted copy of the same clip makes a new version of the same task.
+A versioned definition of the task fixtures for one instance of a task family’s goal. It belongs to exactly one family. The subject sees the prompt variant and tools of one of the family’s strategies, the family’s submission tool, and the fixtures. A different clip makes a different task. An adjusted copy of the same clip makes a new version of the same task.
 _Avoid_: case
 
 **Goal**:
@@ -32,7 +32,7 @@ _Avoid_: live fixtures, fixture version
 The fixtures a correct answer depends on, plus any that every prompt variant should have. They belong to the task version, and changing one creates a new task version. For the task `annotate-throw.clip-a`, the clip, the roster, and the court overlay.
 
 **Response schema**:
-The task family field that defines the JSON object the subject must return.
+The task family field that defines the JSON object a submission must be.
 
 **Task notes**:
 Text about a task for the people who read it, such as why its fixtures are hard. The subject never sees the notes. They are not part of the task version, so changing them creates no new version and needs no publication.
@@ -52,15 +52,26 @@ _Avoid_: reviewer
 ### Prompt
 
 **Prompt variant**:
-One versioned wording of a task family’s goal and any prompt variant fixtures that go with it, with its own persistent ID. It belongs to exactly one task family, and a family has one or more. Every task in the family can run under it. The same text under another family is a different prompt variant. Changing a prompt variant creates a new version of that variant and leaves the family version and the task versions unchanged. A prompt variant version needs no publication.
+One versioned prompt text for a task family’s goal and any prompt variant fixtures that go with it, with its own persistent ID. It belongs to exactly one task family, and a family has one or more. Every task in the family can run under it. The same text under another family is a different prompt variant. Changing a prompt variant creates a new version of that variant and leaves the family version and the task versions unchanged. A prompt variant version needs no publication.
 _Avoid_: prompt template, instructions
 
 **Prompt variant fixtures**:
 The fixtures one prompt variant adds to help the subject reach the goal without changing what a correct answer is. They belong to the prompt variant, and changing one creates a new version of that variant and leaves the task version unchanged.
 
 **Delivered prompt**:
-The exact message the evaluation engine sends to the subject at the start of a trial: the selected prompt variant followed by the response schema.
+The exact message the evaluation engine sends to the subject at the start of a trial: the prompt text of the selected strategy’s prompt variant.
 _Avoid_: rendered prompt, prompt sent
+
+### Strategy and tools
+
+**Strategy**:
+One of a task family’s prompt variants paired with the list of tools that prompt variant uses, with its own persistent ID. It belongs to exactly one task family, and a family has one or more. Every task in the family can run under it. Its version covers its prompt variant version, its tool list, and the version of every tool it lists, so changing a tool gives every strategy that lists it a new version. Two strategies can share a prompt variant and differ only in tools. A strategy version needs no publication.
+
+**Tool**:
+A versioned definition of one thing the subject can call, independent of any harness: what the subject is told about it, and the code that carries it out. Tools belong to the project, outside any task family, so strategies in different families can list the same tool.
+
+**Submission tool**:
+The one tool a task family names for handing in an answer. The subject calls it once, which ends the trial, and what it returns is the submission. It belongs to the family version, not to the project’s tools, and no strategy lists it. Every trial in the family exposes it.
 
 ### Answer key
 
@@ -92,17 +103,17 @@ The agent being evaluated.
 _Avoid_: agent, tool-using agent, model
 
 **Subject configuration**:
-The model, harness, extensions, and reasoning effort that identify a subject. Two subjects with different extensions are different subjects. Permissions are a condition of a job, not part of the subject configuration.
+The model, harness, and reasoning effort that identify a subject. Tools belong to the strategy, not to the subject configuration. Permissions are a condition of a job, not part of the subject configuration.
 _Avoid_: agent configuration
 
 ### Trials and jobs
 
 **Trial**:
-One execution of a subject on one task version, under one version of its task family, using one version of one of the family’s prompt variants. Each trial starts fresh with the fixtures of its task version and prompt variant. Repeated trials of a task in a job use the same task version, subject configuration, and tool permissions.
+One execution of a subject on one task version, under one version of its task family, using one version of one of the family’s strategies. Each trial starts fresh with the fixtures of its task version and of its strategy’s prompt variant. Repeated trials of a task in a job use the same task version, subject configuration, and tool permissions.
 _Avoid_: attempt, replication
 
 **Job**:
-A collection of trials for a specified subject configuration and selection of task versions. The job setting **trials per task** specifies how many fresh trials to schedule for each selected task under each selected prompt variant.
+A collection of trials for a specified subject configuration and selection of task versions. The job setting **trials per task** specifies how many fresh trials to schedule for each selected task under each selected strategy.
 _Avoid_: run, experiment
 
 ### Isolation
@@ -117,11 +128,11 @@ The directory inside the sandbox where the fixtures are placed and the subject w
 ### Trial records
 
 **Manifest**:
-The conditions a trial ran under, recorded before it starts: the task family version, task version, prompt variant version, subject configuration, and permissions.
+The conditions a trial ran under, recorded before it starts: the task family version, task version, strategy version, subject configuration, and permissions.
 _Avoid_: metadata
 
 **Trial evidence**:
-What is kept from one trial after its workspace is destroyed: the session transcript, the final response, and the artifacts. The answer grader reads only this.
+What is kept from one trial after its workspace is destroyed: the session transcript, the submission, the final response, and the artifacts. The answer grader reads only this.
 _Avoid_: archived evidence, captured evidence, evaluation evidence
 
 **Artifact**:
@@ -142,7 +153,7 @@ The exact text of the subject’s last message, kept as received. It can be miss
 _Avoid_: reply, raw reply
 
 **Submission**:
-The final response read as a single JSON object. There is no submission when the final response is anything other than exactly one JSON object. A submission that violates the response schema is an invalid submission.
+The JSON object the family’s submission tool returns when the subject calls it. There is no submission when the subject never calls the tool. A submission that violates the response schema is an invalid submission.
 _Avoid_: submitted JSON, final JSON object
 
 ### Grading
