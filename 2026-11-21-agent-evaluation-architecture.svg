@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1399" viewBox="0 0 800 1399" role="img" aria-labelledby="arch-title arch-desc">
-<title id="arch-title">Architecture of an evaluation trial</title><desc id="arch-desc">A task family holds one or more prompt variants and one or more tasks, each with at most one answer key. All four are versioned independently. The evaluation engine selects a task and one of its family’s prompt variants. Harness extensions expose tools to the model inside the sandbox. The private answer key goes directly to the answer grader. Trials can run without a key. Project SQLite stores queryable job, trial, evidence, and grading records, with large payloads kept in linked files.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1593" viewBox="0 0 800 1593" role="img" aria-labelledby="arch-title arch-desc">
+<title id="arch-title">Architecture of an evaluation trial</title><desc id="arch-desc">A task family holds a submission tool, one or more strategies, and one or more tasks, each with at most one answer key. A strategy pairs one prompt variant with a list of tools, which the project owns outside any family. The evaluation engine selects a task and one of its family’s strategies. The harness exposes the strategy’s tools and the family’s submission tool to the model inside the sandbox. The private answer key goes directly to the answer grader. Trials can run without a key. Project SQLite stores queryable job, trial, evidence, and grading records, with large payloads kept in linked files.</desc>
 
 <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#477466"/></marker></defs>
 <style>.arch-title{font:600 20px sans-serif;fill:#193c36}.arch-detail{font:15px sans-serif;fill:#395a51}.arch-label{font:600 14px sans-serif;fill:#395a51}.arch-chip{font:600 13px sans-serif;text-anchor:middle}.arch-arrow{fill:none;stroke:#477466;stroke-width:1.8;marker-end:url(#tip)}</style>
-<rect width="800" height="1399" fill="#f5f8f5"/>
+<rect width="800" height="1593" fill="#f5f8f5"/>
 <rect x="36" y="16" width="28" height="16" rx="8" fill="#def0e6" stroke="#275b48" stroke-opacity=".35"/>
 <text x="72" y="29" class="arch-label">Identity</text>
 <rect x="154.8" y="16" width="28" height="16" rx="8" fill="#eee8f7" stroke="#503d67" stroke-opacity=".35"/>
 <text x="190.8" y="29" class="arch-label">Content: change = new version</text>
 <rect x="422.7" y="16" width="28" height="16" rx="8" fill="#f4ead6" stroke="#6b5222" stroke-opacity=".35"/>
 <text x="458.7" y="29" class="arch-label">Metadata: change ≠ new version</text>
-<rect x="36" y="48" width="728" height="338" rx="10" fill="#fff" stroke="#87a394"/>
+<rect x="36" y="48" width="728" height="403" rx="10" fill="#fff" stroke="#87a394"/>
 <text x="52" y="75" class="arch-title">Task family</text>
 <rect x="52" y="88" width="100" height="23" rx="11" fill="#def0e6"/>
 <text class="arch-chip" x="102.0" y="104" fill="#275b48">Persistent ID</text>
@@ -24,68 +24,97 @@
 <text class="arch-chip" x="542.0" y="104" fill="#503d67">Response schema</text>
 <rect x="650" y="88" width="98" height="23" rx="11" fill="#f4ead6"/>
 <text class="arch-chip" x="699.0" y="104" fill="#6b5222">Publication</text>
-<rect x="62" y="162" width="212" height="150" rx="10" fill="#f5f8f5" stroke="#a3b8ae"/>
-<rect x="57" y="157" width="212" height="150" rx="10" fill="#f5f8f5" stroke="#a3b8ae"/>
-<rect x="52" y="152" width="212" height="150" rx="10" fill="#f5f8f5" stroke="#a3b8ae"/>
-<text x="64" y="179" class="arch-title">Prompt variant</text>
-<rect x="64" y="192" width="100" height="23" rx="11" fill="#def0e6"/>
-<text class="arch-chip" x="114.0" y="208" fill="#275b48">Persistent ID</text>
-<rect x="170" y="192" width="74" height="23" rx="11" fill="#def0e6"/>
-<text class="arch-chip" x="207.0" y="208" fill="#275b48">Version</text>
-<rect x="64" y="222" width="90" height="23" rx="11" fill="#def0e6"/>
-<text class="arch-chip" x="109.0" y="238" fill="#275b48">Family ID</text>
-<rect x="160" y="222" width="74" height="23" rx="11" fill="#eee8f7"/>
-<text class="arch-chip" x="197.0" y="238" fill="#503d67">Wording</text>
-<rect x="64" y="252" width="82" height="23" rx="11" fill="#eee8f7"/>
-<text class="arch-chip" x="105.0" y="268" fill="#503d67">Fixtures</text>
-<text x="52" y="142" class="arch-label">One or more prompt variants</text>
-<rect x="300" y="162" width="452" height="208" rx="10" fill="#f5f8f5" stroke="#a3b8ae"/>
-<rect x="295" y="157" width="452" height="208" rx="10" fill="#f5f8f5" stroke="#a3b8ae"/>
-<rect x="290" y="152" width="452" height="208" rx="10" fill="#f5f8f5" stroke="#a3b8ae"/>
-<rect x="298" y="160" width="204" height="192" rx="10" fill="#fff" stroke="#a3b8ae"/>
-<text x="310" y="187" class="arch-title">Task</text>
-<rect x="310" y="200" width="100" height="23" rx="11" fill="#def0e6"/>
-<text class="arch-chip" x="360.0" y="216" fill="#275b48">Persistent ID</text>
-<rect x="416" y="200" width="74" height="23" rx="11" fill="#def0e6"/>
-<text class="arch-chip" x="453.0" y="216" fill="#275b48">Version</text>
-<rect x="310" y="230" width="90" height="23" rx="11" fill="#def0e6"/>
-<text class="arch-chip" x="355.0" y="246" fill="#275b48">Family ID</text>
-<rect x="406" y="230" width="82" height="23" rx="11" fill="#eee8f7"/>
-<text class="arch-chip" x="447.0" y="246" fill="#503d67">Fixtures</text>
-<rect x="310" y="260" width="98" height="23" rx="11" fill="#f4ead6"/>
-<text class="arch-chip" x="359.0" y="276" fill="#6b5222">Publication</text>
-<rect x="414" y="260" width="58" height="23" rx="11" fill="#f4ead6"/>
-<text class="arch-chip" x="443.0" y="276" fill="#6b5222">Notes</text>
-<rect x="530" y="160" width="204" height="192" rx="10" fill="#fff" stroke="#a3b8ae"/>
-<text x="554" y="187" class="arch-title">Answer key</text>
-<rect x="554" y="200" width="74" height="23" rx="11" fill="#def0e6"/>
-<text class="arch-chip" x="591.0" y="216" fill="#275b48">Task ID</text>
-<rect x="634" y="200" width="74" height="23" rx="11" fill="#def0e6"/>
-<text class="arch-chip" x="671.0" y="216" fill="#275b48">Version</text>
-<rect x="568" y="230" width="138" height="23" rx="11" fill="#eee8f7"/>
-<text class="arch-chip" x="637.0" y="246" fill="#503d67">Expected values</text>
-<rect x="568" y="260" width="90" height="23" rx="11" fill="#eee8f7"/>
-<text class="arch-chip" x="613.0" y="276" fill="#503d67">Overrides</text>
-<rect x="554" y="290" width="98" height="23" rx="11" fill="#f4ead6"/>
-<text class="arch-chip" x="603.0" y="306" fill="#6b5222">Publication</text>
-<text x="554" y="339" class="arch-detail">Optional and private</text>
-<path d="M542 111V271.5H568M542 241.5H568" stroke="#927ea5" fill="none"/>
-<path class="arch-arrow" d="M502 211.5H528"/>
-<text x="290" y="142" class="arch-label">One or more tasks</text>
-<text x="554" y="142" class="arch-label">At most one answer key each</text>
-<path class="arch-arrow" d="M158 312V426"/>
-<text x="170" y="412" class="arch-label">Selected prompt variant</text>
-<path class="arch-arrow" d="M400 370V426"/>
-<text x="412" y="412" class="arch-label">Selected task</text>
-<path class="arch-arrow" d="M640 386V426"/>
-<text x="652" y="412" class="arch-label">Response schema</text>
-<path class="arch-arrow" d="M752 266H786V1131H766"/>
-<g transform="translate(0 193)">
+<rect x="52" y="118" width="130" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="117.0" y="134" fill="#503d67">Submission tool</text>
+<rect x="62" y="192" width="216" height="243" rx="10" fill="#f5f8f5" stroke="#a3b8ae"/>
+<rect x="57" y="187" width="216" height="243" rx="10" fill="#f5f8f5" stroke="#a3b8ae"/>
+<rect x="52" y="182" width="216" height="243" rx="10" fill="#f5f8f5" stroke="#a3b8ae"/>
+<text x="64" y="209" class="arch-title">Strategy</text>
+<rect x="64" y="222" width="100" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="114.0" y="238" fill="#275b48">Persistent ID</text>
+<rect x="170" y="222" width="74" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="207.0" y="238" fill="#275b48">Version</text>
+<rect x="64" y="252" width="90" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="109.0" y="268" fill="#275b48">Family ID</text>
+<rect x="160" y="252" width="86" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="203.0" y="268" fill="#503d67">Tool list</text>
+<rect x="60" y="284" width="200" height="133" rx="10" fill="#fff" stroke="#a3b8ae"/>
+<text x="72" y="311" class="arch-title">Prompt variant</text>
+<rect x="72" y="322" width="100" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="122.0" y="338" fill="#275b48">Persistent ID</text>
+<rect x="178" y="322" width="74" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="215.0" y="338" fill="#275b48">Version</text>
+<rect x="72" y="352" width="90" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="117.0" y="368" fill="#275b48">Family ID</text>
+<rect x="168" y="352" width="82" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="209.0" y="368" fill="#503d67">Fixtures</text>
+<rect x="72" y="382" width="98" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="121.0" y="398" fill="#503d67">Prompt text</text>
+<text x="52" y="172" class="arch-label">One or more strategies</text>
+<rect x="300" y="192" width="452" height="208" rx="10" fill="#f5f8f5" stroke="#a3b8ae"/>
+<rect x="295" y="187" width="452" height="208" rx="10" fill="#f5f8f5" stroke="#a3b8ae"/>
+<rect x="290" y="182" width="452" height="208" rx="10" fill="#f5f8f5" stroke="#a3b8ae"/>
+<rect x="298" y="190" width="204" height="192" rx="10" fill="#fff" stroke="#a3b8ae"/>
+<text x="310" y="217" class="arch-title">Task</text>
+<rect x="310" y="230" width="100" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="360.0" y="246" fill="#275b48">Persistent ID</text>
+<rect x="416" y="230" width="74" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="453.0" y="246" fill="#275b48">Version</text>
+<rect x="310" y="260" width="90" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="355.0" y="276" fill="#275b48">Family ID</text>
+<rect x="406" y="260" width="82" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="447.0" y="276" fill="#503d67">Fixtures</text>
+<rect x="310" y="290" width="98" height="23" rx="11" fill="#f4ead6"/>
+<text class="arch-chip" x="359.0" y="306" fill="#6b5222">Publication</text>
+<rect x="414" y="290" width="58" height="23" rx="11" fill="#f4ead6"/>
+<text class="arch-chip" x="443.0" y="306" fill="#6b5222">Notes</text>
+<rect x="530" y="190" width="204" height="192" rx="10" fill="#fff" stroke="#a3b8ae"/>
+<text x="554" y="217" class="arch-title">Answer key</text>
+<rect x="554" y="230" width="74" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="591.0" y="246" fill="#275b48">Task ID</text>
+<rect x="634" y="230" width="74" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="671.0" y="246" fill="#275b48">Version</text>
+<rect x="568" y="260" width="138" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="637.0" y="276" fill="#503d67">Expected values</text>
+<rect x="568" y="290" width="90" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="613.0" y="306" fill="#503d67">Overrides</text>
+<rect x="554" y="320" width="98" height="23" rx="11" fill="#f4ead6"/>
+<text class="arch-chip" x="603.0" y="336" fill="#6b5222">Publication</text>
+<text x="554" y="369" class="arch-detail">Optional and private</text>
+<path d="M542 111V301.5H568M542 271.5H568" stroke="#927ea5" fill="none"/>
+<path class="arch-arrow" d="M502 241.5H528"/>
+<text x="290" y="172" class="arch-label">One or more tasks</text>
+<text x="554" y="172" class="arch-label">At most one answer key each</text>
+<text x="300" y="466" class="arch-label">Tools, owned by the project</text>
+<rect x="310" y="483" width="204" height="103" rx="10" fill="#f5f8f5" stroke="#a3b8ae"/>
+<rect x="305" y="478" width="204" height="103" rx="10" fill="#f5f8f5" stroke="#a3b8ae"/>
+<rect x="300" y="473" width="204" height="103" rx="10" fill="#f5f8f5" stroke="#a3b8ae"/>
+<text x="312" y="500" class="arch-title">Tool</text>
+<rect x="312" y="513" width="100" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="362.0" y="529" fill="#275b48">Persistent ID</text>
+<rect x="418" y="513" width="74" height="23" rx="11" fill="#def0e6"/>
+<text class="arch-chip" x="455.0" y="529" fill="#275b48">Version</text>
+<rect x="312" y="543" width="92" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="358.0" y="559" fill="#503d67">Definition</text>
+<rect x="410" y="543" width="50" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="435.0" y="559" fill="#503d67">Code</text>
+<path class="arch-arrow" d="M246 263.5H284V524.5H298"/>
+<path class="arch-arrow" d="M158 435V620"/>
+<text x="170" y="606" class="arch-label">Selected strategy</text>
+<path class="arch-arrow" d="M405 586V620"/>
+<text x="417" y="606" class="arch-label">Listed tools</text>
+<path class="arch-arrow" d="M540 400V620"/>
+<text x="552" y="606" class="arch-label">Selected task</text>
+<path class="arch-arrow" d="M660 451V620"/>
+<text x="672" y="590" class="arch-label">Submission</text>
+<text x="672" y="606" class="arch-label">tool</text>
+<path class="arch-arrow" d="M752 296H786V1325H766"/>
+<g transform="translate(0 387)">
 <rect x="36" y="235" width="728" height="77" rx="10" fill="#fff" stroke="#a3b8ae"/>
 <text x="54" y="265" class="arch-title">Evaluation engine</text>
-<text x="54" y="292" class="arch-detail">Prepare fixtures, assemble the prompt, and launch the subject.</text>
+<text x="54" y="292" class="arch-detail">Prepare fixtures, expose the tools, and launch the subject.</text>
 <path fill="none" stroke="#477466" stroke-width="1.8" d="M206 312V350"/>
-<text x="220" y="337" class="arch-label">Delivered prompt</text>
+<text x="220" y="337" class="arch-label">Delivered prompt and tools</text>
 <rect x="36" y="350" width="728" height="195" rx="10" fill="#e7f1ea" stroke="#87a394"/>
 <text x="52" y="377" class="arch-label">Sandbox</text>
 <rect x="52" y="389" width="696" height="140" rx="10" fill="#fff" stroke="#a3b8ae"/>
@@ -97,9 +126,11 @@
 <text class="arch-chip" x="170" y="471" fill="#503d67">Harness</text>
 <rect x="213" y="455" width="58" height="23" rx="11" fill="#eee8f7" stroke="none"/>
 <text class="arch-chip" x="242" y="471" fill="#503d67">Effort</text>
-<path d="M170 478v11" stroke="#927ea5" fill="none"/>
-<rect x="123" y="489" width="94" height="23" rx="11" fill="#eee8f7"/>
-<text class="arch-chip" x="170" y="505" fill="#503d67">Extensions</text>
+<text x="420" y="441" class="arch-detail">Exposed tools</text>
+<rect x="420" y="455" width="122" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="481.0" y="471" fill="#503d67">Strategy tools</text>
+<rect x="548" y="455" width="130" height="23" rx="11" fill="#eee8f7"/>
+<text class="arch-chip" x="613.0" y="471" fill="#503d67">Submission tool</text>
 <path class="arch-arrow" d="M206 350V387"/>
 <path class="arch-arrow" d="M223 545V578"/>
 <g id="trial-outputs">
@@ -109,7 +140,7 @@
 <rect x="52" y="619" width="696" height="163" rx="10" fill="#fff" stroke="#a3b8ae"/>
 <text x="68" y="647" class="arch-title">Trial evidence</text>
 <text x="68" y="672" class="arch-detail">Session transcript</text>
-<text x="68" y="694" class="arch-detail">Final response</text>
+<text x="68" y="694" class="arch-detail">Submission and final response</text>
 <g id="trial-artifacts">
 <rect x="68" y="706" width="664" height="60" rx="10" fill="#f5f8f5" stroke="#a3b8ae"/>
 <text x="84" y="730" class="arch-label">Artifacts</text>
@@ -124,7 +155,7 @@
 <g transform="translate(0 156)">
 <rect x="36" y="728" width="728" height="108" rx="10" fill="#fff" stroke="#a3b8ae"/>
 <text x="52" y="757" class="arch-title">Answer grader</text>
-<text x="52" y="786" class="arch-detail">Grade or regrade the saved response using</text>
+<text x="52" y="786" class="arch-detail">Grade or regrade the saved submission using</text>
 <text x="52" y="806" class="arch-detail">the family’s schema and applicable answer key.</text>
 <path class="arch-arrow" d="M211 836V868H286V870"/>
 <rect x="36" y="870" width="500" height="72" rx="10" fill="#fff" stroke="#a3b8ae"/>
